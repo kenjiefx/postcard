@@ -1,0 +1,22 @@
+{
+  "name": "kenjiefx/postcard",
+  "description": "Create beautiful post card for social media posts",
+  "type": "project",
+  "license": "MIT",
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Kenjie Terrado",
+      "email": "terradoflex@gmail.com"
+    }
+  ],
+  "minimum-stability": "dev",
+  "require": {
+    "kenjiefx/scratch-php": "dev-main",
+    "kenjiefx/venta-css": "dev-main"
+  }
+}

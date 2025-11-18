@@ -1,0 +1,111 @@
+{
+    "max-height-small": {
+        "rule": "max-height:{value}px",
+        "type": "minmax",
+        "values": [
+            1,
+            100
+        ]
+    },
+    "max-height": {
+        "rule": "max-height:{value}px",
+        "type": "minmax",
+        "values": [
+            100,
+            800
+        ]
+    },
+    "max-height-medium": {
+        "rule": "max-height:{value}px",
+        "type": "minmax",
+        "values": [
+            800,
+            1300
+        ]
+    },
+    "max-height-large": {
+        "rule": "max-height:{value}px",
+        "type": "minmax",
+        "values": [
+            1300,
+            2300
+        ]
+    },
+    "min-height-small": {
+        "rule": "min-height:{value}px",
+        "type": "minmax",
+        "values": [
+            1,
+            100
+        ]
+    },
+    "min-height": {
+        "rule": "min-height:{value}px",
+        "type": "minmax",
+        "values": [
+            100,
+            800
+        ]
+    },
+    "min-height-medium": {
+        "rule": "min-height:{value}px",
+        "type": "minmax",
+        "values": [
+            800,
+            1300
+        ]
+    },
+    "min-height-large": {
+        "rule": "min-height:{value}px",
+        "type": "minmax",
+        "values": [
+            1300,
+            2300
+        ]
+    },
+    "concrete-height-extra-small": {
+        "rule": "height:{value}px",
+        "type": "minmax",
+        "values": [
+            1,
+            40
+        ]
+    },
+    "concrete-height-small": {
+        "rule": "height:{value}px",
+        "type": "minmax",
+        "values": [
+            40,
+            104
+        ]
+    },
+    "concrete-height": {
+        "rule": "height:{value}px",
+        "type": "minmax",
+        "values": [
+            104,
+            390
+        ]
+    },
+    "concrete-height-large": {
+        "rule": "height:{value}px",
+        "type": "minmax",
+        "values": [
+            390,
+            840
+        ]
+    },
+    "concrete-height-extra-large": {
+        "rule": "height:{value}px",
+        "type": "minmax",
+        "values": [
+            840,
+            1700
+        ]
+    },
+    "device-height": {
+        "rule": "height:{value}vh",
+        "type": "minmax",
+        "values": [0, 100]
+    }
+}

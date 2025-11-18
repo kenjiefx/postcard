@@ -1,0 +1,10 @@
+{
+  "theme": "ampere",
+  "exportDir": "/dist",
+  "build": {
+    "useRandomAssetsFileNames": true
+  },
+  "extensions": {
+    "Kenjiefx\\VentaCSS\\Integrations\\Scratch\\VentaScratchExtension": {}
+  }
+}
