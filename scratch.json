@@ -5,6 +5,7 @@
     "useRandomAssetsFileNames": true
   },
   "extensions": {
-    "Kenjiefx\\VentaCSS\\Integrations\\Scratch\\VentaScratchExtension": {}
+    "Kenjiefx\\VentaCSS\\Integrations\\Scratch\\VentaScratchExtension": {},
+    "App\\ScratchPHP\\PostCardPlugin": {}
   }
 }
