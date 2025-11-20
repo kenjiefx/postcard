@@ -5,6 +5,9 @@ import { useEffect, useRef, useState } from "react";
 
 type Props = {
   layers: Layer[];
+  zoomInPercent: number;
+  widthInPx: number;
+  heightInPx: number;
   onLayerClick?: (layerId: string, styles: string) => void;
 };
 
@@ -14,21 +17,32 @@ type Props = {
  * @param param0
  * @returns
  */
-export default function Canvas({ layers, onLayerClick }: Props) {
+export default function Canvas({
+  layers,
+  onLayerClick,
+  zoomInPercent,
+  widthInPx,
+  heightInPx,
+}: Props) {
   // The container ref to hold the iframe
   // We use a ref to avoid re-creating the iframe on every render
-  const containerRef = useRef<HTMLDivElement>(null);
+  const iframeContainerRef = useRef<HTMLDivElement>(null);
+
+  // A ref to hold the style element for dynamic styles,
+  // such as for example, zoom
+  const styleElementRef = useRef<HTMLStyleElement | null>(null);
 
   // Initialize the iframe on component mount
   useEffect(() => {
     const iframe = document.createElement("iframe");
     iframe.src = "about:blank";
+    iframe.id = "canvas-iframe";
     iframe.setAttribute(
       "style",
-      "border: none; width: 400px; height: 400px; overflow: hidden; background: white;"
+      `border: none; width: ${widthInPx}px; height: ${heightInPx}px; overflow: hidden; background: white;`
     );
-    if (containerRef.current) {
-      containerRef.current.appendChild(iframe);
+    if (iframeContainerRef.current) {
+      iframeContainerRef.current.appendChild(iframe);
     }
     // add content to iframe
     const doc = iframe.contentDocument || iframe.contentWindow?.document;
@@ -85,11 +99,47 @@ export default function Canvas({ layers, onLayerClick }: Props) {
       doc.close();
     }
     return () => {
-      if (containerRef.current) {
-        containerRef.current.removeChild(iframe);
+      if (iframeContainerRef.current) {
+        iframeContainerRef.current.removeChild(iframe);
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!styleElementRef.current) {
+      const styleEl = document.createElement("style");
+      document.head.appendChild(styleEl);
+      styleElementRef.current = styleEl;
+    }
+    // Example: set zoom level
+    styleElementRef.current.innerHTML = `
+      #canvas-iframe {
+        zoom: 0.6;
+      }
+    `;
+    return () => {
+      if (styleElementRef.current) {
+        document.head.removeChild(styleElementRef.current);
+        styleElementRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (styleElementRef.current) {
+      styleElementRef.current.innerHTML = `
+      #canvas-iframe { 
+        zoom: ${zoomInPercent / 100};
+      }
+    `;
+    }
+    return () => {
+      if (styleElementRef.current) {
+        document.head.removeChild(styleElementRef.current);
+        styleElementRef.current = null;
+      }
+    };
+  }, [zoomInPercent]);
 
   // Listen for messages from the iframe
   useEffect(() => {
@@ -110,7 +160,7 @@ export default function Canvas({ layers, onLayerClick }: Props) {
   // we will only update the layers that have changed, and
   // add or remove elements as necessary.
   useEffect(() => {
-    const iframe = containerRef.current?.querySelector("iframe");
+    const iframe = iframeContainerRef.current?.querySelector("iframe");
     const doc = iframe?.contentDocument || iframe?.contentWindow?.document;
     if (doc) {
       const body = doc.body;
@@ -153,7 +203,7 @@ export default function Canvas({ layers, onLayerClick }: Props) {
   }, [layers]);
   return (
     <>
-      <div ref={containerRef} className="">
+      <div ref={iframeContainerRef}>
         {/* The iframe will be appended here */}
       </div>
     </>
